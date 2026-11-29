@@ -1,6 +1,6 @@
 # Texas WARN Act ER Risk Intelligence Report
 
-> **Subtitle**: Labor Market Compliance Benchmarking for Union Prevention & Proactive ER Strategy
+> **Subtitle**: Labor Market Notice-Timing Benchmarking & Proactive Workforce Compliance Analytics
 > **Period**: January 2019 – April 2026 (88 months)
 > **Dataset**: Texas Workforce Commission public WARN Act notices, 2,340 filings
 > **Author**: GT MS Analytics Portfolio | ER Risk Intelligence Series
@@ -11,17 +11,17 @@
 
 Recent headlines about large-scale layoffs got me curious about what the actual data looks like, so I went back through 2,340 WARN Act notices filed with the Texas Workforce Commission between January 2019 and April 2026.
 
-The first thing that stood out was the gap between law and practice. The federal WARN Act requires 60 days of advance notice, but 63% of filings fell short of that threshold. This doesn’t appear to be a one-time anomaly either — across the full seven-year timeline, more than half of the market consistently sits in lower-compliance ranges.
+The first thing that stood out was the gap between the statutory 60-day notice benchmark and observed filing timing. Under the federal WARN Act, covered employers generally provide 60 days of advance notice—subject to statutory exceptions under 29 U.S.C. § 2102(b) (such as unforeseeable business circumstances, faltering companies, or natural disasters)—yet 63.5% of valid filings in this dataset were submitted with fewer than 60 days of lead time. Across the full seven-year timeline, more than half of observed filings fall below the 60-day threshold.
 
 ### Headline Numbers
 
 | Metric | Value |
 |---|---:|
 | Total WARN filings | 2,340 |
-| Valid filings (compliance analysis) | 1,524 |
+| Valid filings (60-day notice timing analysis) | 1,524 |
 | Retroactive filings (exception clause invoked) | 807 (34.5%) |
 | Average notice lead time (valid cases) | 41.3 days |
-| Filed under 60-day legal threshold | **63.5%** |
+| Filed with <60 days advance notice | **63.5%** |
 | Total workers displaced | 211,435 |
 
 ---
@@ -47,7 +47,7 @@ Stage 1 applies a keyword dictionary with weighted scoring (strong keyword = 6 p
 
 ### Company Name Normalization
 
-Raw worksite names appear in multiple variants for the same company. Normalization strips corporate suffixes (LLC, Inc., Corp), city and branch tags, and special characters, then uppercases all text. Companies appearing 2 or more times after normalization form the repeat-offender cohort (192 companies).
+Raw worksite names appear in multiple variants for the same company. Normalization strips corporate suffixes (LLC, Inc., Corp), city and branch tags, and special characters, then uppercases all text. Companies appearing 2 or more times after normalization form the multi-filing cohort (192 companies).
 
 ---
 
@@ -60,29 +60,29 @@ Raw worksite names appear in multiple variants for the same company. Normalizati
 
 **Data file**: `data_exports/01_kpi_summary.csv`
 
-Five headline KPIs are presented on a single cover page: 2,340 total WARN filings, 1,524 valid filings used in compliance analysis, 211,435 total workers displaced, 63.5% of filings below the 60-day legal threshold, and an average notice lead time of 41.3 days. The table of contents and a Data & Methodology summary occupy the lower half of the page.
+Five headline KPIs are presented on a single cover page: 2,340 total WARN filings, 1,524 valid filings used in 60-day notice timing analysis, 211,435 total workers displaced, 63.5% of filings below the 60-day advance-notice threshold, and an average notice lead time of 41.3 days. The table of contents and a Data & Methodology summary occupy the lower half of the page.
 
 ---
 
-### Page 2 — Industry × Year 60-Day Compliance Rate Heatmap
+### Page 2 — Industry × Year 60-Day Notice Rate Heatmap
 <img width="905" height="702" alt="image" src="https://github.com/user-attachments/assets/b81ef2be-c73c-4560-8c72-20a31aa42409" />
 
 **Data file**: `data_exports/02_industry_year_heatmap.csv`
 
-A 10-industry × 7-year matrix shows the 60-day compliance rate at each intersection for 2019–2025. Each cell displays the compliance percentage and the underlying event count (n=). Cells with fewer than 3 events are shown as "n/a" to prevent inference from negligible samples. The 2020 column is bordered in red to mark the COVID shock year.
+A 10-industry × 7-year matrix shows the 60-day notice rate at each intersection for 2019–2025. Each cell displays the 60-day notice percentage and the underlying event count (n=). Cells with fewer than 3 events are shown as "n/a" to prevent inference from negligible samples. The 2020 column is bordered in red to mark the COVID shock year.
 
-Manufacturing and Tech/IT maintain the highest compliance rates across all years. Retail & Food and Logistics show consistently low rates throughout the period. The 2020 column is uniformly dark across all industries, confirming that COVID affected compliance regardless of sector. Tech/IT compliance deteriorates from 2022–2023 onward, corresponding to large-scale technology sector layoffs registering in the Texas dataset.
+Manufacturing and Tech/IT maintain the highest 60-day notice rates across all years. Retail & Food and Logistics show consistently low rates throughout the period. The 2020 column is uniformly dark across all industries, confirming that COVID affected notice timing regardless of sector. Tech/IT 60-day notice rates decline from 2022–2023 onward, corresponding to large-scale technology sector layoffs registering in the Texas dataset.
 
 ---
 
-### Page 3 — Quarterly 60-Day Compliance Rate vs. Economic Cycles
+### Page 3 — Quarterly 60-Day Notice Rate vs. Economic Cycles
 <img width="979" height="759" alt="image" src="https://github.com/user-attachments/assets/b705a538-5456-48bc-b6d5-b5c0b120108e" />
 
 **Data file**: `data_exports/03_quarterly_trend.csv`
 
-A line chart plots quarterly compliance rate from 2019Q1 through 2025Q4, with a 4-quarter centered moving average overlaid for trend smoothing. The 60-day legal floor is marked as a horizontal dashed line at 60%. COVID shock (2020Q1–Q2) and the Federal Reserve rate hike cycle (2022Q1–2023Q4) are marked with shaded bands. The minimum is 2020Q1 at 13.3% and the maximum is 2019Q3 at 69.7%.
+A line chart plots quarterly 60-day notice rate from 2019Q1 through 2025Q4, with a 4-quarter centered moving average overlaid for trend smoothing. The 60-day benchmark is marked as a horizontal dashed line at 60%. COVID shock (2020Q1–Q2) and the Federal Reserve rate hike cycle (2022Q1–2023Q4) are marked with shaded bands. The minimum is 2020Q1 at 13.3% and the maximum is 2019Q3 at 69.7%.
 
-No quarter since 2019 has sustained compliance above 70%. The moving average shows that post-COVID recovery was partial: the underlying trend stabilized below 40% rather than returning to pre-2020 levels. Volatility increases again from 2025 onward.
+No quarter since 2019 has sustained a 60-day notice rate above 70%. The moving average shows that post-COVID recovery was partial: the underlying trend stabilized below 40% rather than returning to pre-2020 levels. Volatility increases again from 2025 onward.
 
 ---
 
@@ -97,25 +97,25 @@ A bar chart shows the count of valid WARN events per quarter. Bars exceeding twi
 
 ---
 
-### Page 5 — WDA Regional Compliance Profile
+### Page 5 — WDA Regional 60-Day Notice Profile
 <img width="923" height="717" alt="image" src="https://github.com/user-attachments/assets/23d3e1cd-f6e8-4dbf-b359-245bad0bd704" />
 
 **Data file**: `data_exports/04a_wda_compliance.csv`
 
-A horizontal bar chart ranks all 21 Texas Workforce Development Areas by 60-day compliance rate. The top 5 and bottom 5 WDAs are highlighted. Each bar is labeled with the compliance rate and valid event count.
+A horizontal bar chart ranks all 21 Texas Workforce Development Areas by 60-day notice rate. The top 5 and bottom 5 WDAs are highlighted. Each bar is labeled with the 60-day notice rate and valid event count.
 
-No WDA in Texas exceeds 50% compliance. North Central Texas (DFW) leads at 47.4%, while Coastal Bend is lowest at 15.8%. Gulf Coast (Houston) has the largest sample in the dataset at 341 valid events with a compliance rate of 39.9%, confirming that low compliance in that region is structural rather than incidental.
+No WDA in Texas exceeds a 50% 60-day notice rate. North Central Texas (DFW) leads at 47.4%, while Coastal Bend is lowest at 15.8%. Gulf Coast (Houston) has the largest sample in the dataset at 341 valid events with a 60-day notice rate of 39.9%, confirming that shorter advance-notice timing in that region is structural rather than incidental.
 
 ---
 
-### Page 6 — Compliance vs. Layoff Scale
+### Page 6 — 60-Day Notice Rate vs. Layoff Scale
 <img width="947" height="747" alt="image" src="https://github.com/user-attachments/assets/834cd527-a5b4-46bd-aa65-c26dd1a22203" />
 
 **Data file**: `data_exports/04b_wda_scatter.csv`
 
-A scatter plot maps WDAs on two axes: 60-day compliance rate (x) and average layoff size in workers (y). Bubble size is proportional to the total event count for that WDA. Top 5 and bottom 5 compliance WDAs are highlighted; all others are shown in gray.
+A scatter plot maps WDAs on two axes: 60-day notice rate (x) and average layoff size in workers (y). Bubble size is proportional to the total event count for that WDA. Top 5 and bottom 5 60-day notice WDAs are highlighted; all others are shown in gray.
 
-There is no strong correlation between compliance rate and average layoff size across WDAs. Low compliance regions do not systematically produce larger layoffs. Coastal Bend combines below-average layoff size with the lowest compliance rate, while Gulf Coast combines near-average layoff size with below-average compliance and the largest event volume.
+There is no strong correlation between 60-day notice rate and average layoff size across WDAs. Lower notice-rate regions do not systematically produce larger layoffs. Coastal Bend combines below-average layoff size with the lowest 60-day notice rate, while Gulf Coast combines near-average layoff size with a below-average 60-day notice rate and the largest event volume.
 
 ---
 
@@ -124,20 +124,20 @@ There is no strong correlation between compliance rate and average layoff size a
 
 **Data file**: `data_exports/05a_cohort_top15.csv`
 
-A horizontal bar chart ranks the 15 companies (among those with 4 or more WARN filings) by cumulative workers displaced. Zachry Industrial and American Airlines are highlighted; the second-ranked entity is highlighted as a reference point.
+A horizontal bar chart ranks the 15 companies (among those with 4 or more WARN filings) by cumulative workers displaced. Two high-volume filers (an industrial construction contractor and a major commercial airline) are highlighted; the second-ranked entity is highlighted as a reference point.
 
-Zachry Industrial displaced 4,410 workers across 4 large industrial construction project completions. American Airlines displaced 2,811 workers across 5 filings with 0% compliance — all filings failed the 60-day threshold. Southwest Key Programs, a federal-grant-dependent nonprofit, displaced 1,300 workers with a 93.3% compliance rate, illustrating that government contract conditions create strong compliance incentives. The cohort as a whole does not follow a uniform behavioral pattern.
+An industrial construction contractor displaced 4,410 workers across 4 large project completions. A major commercial airline (anonymized; 5 filings, 2,811 workers) recorded a 0% 60-day advance-notice rate (all five filings had <60 days lead time, which may reflect pandemic-era statutory exceptions or pay in lieu of notice rather than confirmed legal violations). Southwest Key Programs, a federal-grant-dependent nonprofit, displaced 1,300 workers with a 93.3% 60-day notice rate, illustrating that government contract conditions create strong advance-notice incentives. The cohort as a whole does not follow a uniform behavioral pattern.
 
 ---
 
-### Page 8 — Compliance vs. Lead Days by Company
+### Page 8 — 60-Day Notice Rate vs. Lead Days by Company
 <img width="939" height="733" alt="image" src="https://github.com/user-attachments/assets/0853cebc-4655-4e96-865b-aa5b8ab4e5c4" />
 
 **Data file**: `data_exports/05b_cohort_scatter.csv`
 
-A scatter plot maps each company in the repeat-offender cohort (4+ events) on two axes: 60-day compliance rate (x) and average notice lead days (y). Bubble size reflects total workers displaced. The top 5 and bottom 5 compliance companies are highlighted; all others are gray. No text labels are shown — color alone identifies the extreme groups.
+A scatter plot maps each company in the multi-filing cohort (4+ events) on two axes: 60-day notice rate (x) and average notice lead days (y). Bubble size reflects total workers displaced. The top 5 and bottom 5 60-day notice companies are highlighted; all others are gray. No text labels are shown — color alone identifies the extreme groups.
 
-Companies clustered at 0% compliance have never once filed within the 60-day threshold across 4 or more events, indicating a structural behavioral pattern rather than oversight. Several large-displacement companies appear in the bottom-5 compliance group, combining high workforce impact with consistent non-compliance.
+Companies clustered at a 0% 60-day notice rate have never once filed at or above the 60-day threshold across 4 or more events, indicating a consistent short-notice filing pattern. Several large-displacement companies appear in the bottom-5 group, combining high workforce impact with consistently short (<60-day) advance notice.
 
 ---
 
@@ -157,9 +157,9 @@ The majority of repeat filers appear exactly twice, suggesting a one-time struct
 
 **Data file**: `data_exports/05d_cohort_industry.csv`
 
-A horizontal bar chart shows total WARN events and company count for each industry within the repeat-offender cohort (2+ filings). Total events are shown as filled bars; company count is shown as an outline overlay on the same bars. Public/Nonprofit, Retail & Food, and Logistics are highlighted; all other industries are shown in gray.
+A horizontal bar chart shows total WARN events and company count for each industry within the multi-filing cohort (2+ filings). Total events are shown as filled bars; company count is shown as an outline overlay on the same bars. Public/Nonprofit, Retail & Food, and Logistics are highlighted; all other industries are shown in gray.
 
-Retail & Food leads in total repeat-offender events, driven primarily by franchise-level closures. Logistics shows a high company count relative to its event total, meaning many different logistics companies each filed a small number of times rather than a few companies filing many times. Manufacturing appears near the bottom of this chart, consistent with its stronger compliance pattern visible in Pages 2 and 5.
+Retail & Food leads in total multi-filing events, driven primarily by franchise-level closures. Logistics shows a high company count relative to its event total, meaning many different logistics companies each filed a small number of times rather than a few companies filing many times. Manufacturing appears near the bottom of this chart, consistent with its stronger 60-day notice pattern visible in Pages 2 and 5.
 
 ---
 
@@ -192,7 +192,7 @@ The distribution is right-skewed. The tallest bin concentrates near 0–10 days,
 
 A horizontal bar chart ranks industries by the count of retroactive filings. Retail & Food is the top user; Logistics, Public/Nonprofit, and Manufacturing are highlighted as secondary heavy users.
 
-Retail & Food dominates retroactive filing volume, reflecting COVID-driven store and restaurant closures. Logistics reflects supply chain and transportation company failures in 2020. Manufacturing's presence in the middle of the distribution is notable given its stronger compliance profile on Pages 2 and 5 — it suggests that manufacturing firms, despite better advance-notice practices overall, also invoked the exception clause when facing sudden macro shocks. Healthcare shows relatively low retroactive volume given the scale of COVID's impact on the sector.
+Retail & Food dominates retroactive filing volume, reflecting COVID-driven store and restaurant closures. Logistics reflects supply chain and transportation company failures in 2020. Manufacturing's presence in the middle of the distribution is notable given its stronger 60-day notice profile on Pages 2 and 5 — it suggests that manufacturing firms, despite better advance-notice practices overall, also invoked the exception clause when facing sudden macro shocks. Healthcare shows relatively low retroactive volume given the scale of COVID's impact on the sector.
 
 ---
 
@@ -212,17 +212,17 @@ A side-by-side boxplot compares the distribution of layoff size (workers per eve
 
 Retroactive filings are associated with modestly larger layoff events on average. The IQR is wider for retroactive filings, indicating more variance in the size of events invoking the exception clause. The pattern is consistent with the exception being used across a range of event sizes rather than exclusively for large-scale emergencies.
 
-
-
 ---
 
 ## 5. Limitations
+
+**Statutory exceptions (29 U.S.C. § 2102(b))**: Filings with fewer than 60 days of advance notice are measured strictly as a 60-day notice rate, not a legal determination of non-compliance. Under 29 U.S.C. § 2102(b), reduced notice may be legally permissible under the faltering-company, unforeseeable-business-circumstances, or natural-disaster exceptions, or where employers provide pay in lieu of notice.
 
 **Small sample WDAs**: 65.5% of WDAs have fewer than 30 valid events. At n=10, a 30% observed rate carries a 95% confidence interval of approximately ±25 percentage points. WDA-level conclusions with small samples are directional, not definitive.
 
 **Industry classifier accuracy**: The keyword-based classifier has not been validated against ground truth. 494 low-confidence classifications (score ≤4), approximately 21% of the dataset, may contain noise.
 
-**Metro vs. non-metro gap is a composition effect**: Within-industry comparison reduces or reverses the metro/non-metro compliance gap. Metro regions concentrate more short-notice industries (Retail/Food, Logistics). The difference reflects structural industry mix, not regional behavioral differences.
+**Metro vs. non-metro gap is a composition effect**: Within-industry comparison reduces or reverses the metro/non-metro notice-rate gap. Metro regions concentrate more short-notice industries (Retail/Food, Logistics). The difference reflects structural industry mix, not regional behavioral differences.
 
 **WARN Act selection bias**: Only sites with 100+ employees laying off 50+ are covered. Small-establishment closures are absent from the data entirely.
 
@@ -231,59 +231,3 @@ Retroactive filings are associated with modestly larger layoff events on average
 **Correlation, not causation**: All findings are observational.
 
 ---
-
-## 6. Reproducibility
-
-### File Structure
-
-```
-texas-warn-er-intelligence/
-├── README.md
-├── data/
-│   └── warn_clean.csv                     (23-column cleaned dataset, 2,340 rows)
-├── scripts/
-│   ├── build_report.py                    (generates 14-page PDF report)
-│   └── extract_report_data.py             (extracts per-chart CSV files)
-├── reports/
-│   └── Texas_WARN_ER_Intelligence_Report.pdf
-└── data_exports/
-    ├── 01_kpi_summary.csv
-    ├── 02_industry_year_heatmap.csv
-    ├── 03_quarterly_trend.csv
-    ├── 04a_wda_compliance.csv
-    ├── 04b_wda_scatter.csv
-    ├── 05a_cohort_top15.csv
-    ├── 05b_cohort_scatter.csv
-    ├── 05c_cohort_event_distribution.csv
-    ├── 05d_cohort_industry.csv
-    ├── 06a_retro_yearly.csv
-    ├── 06b_retro_delay_distribution.csv
-    ├── 06b2_retro_delay_stats.csv
-    ├── 06c_retro_industry.csv
-    └── 06d_retro_size_compare.csv
-```
-
-### Commands
-
-```bash
-# Extract per-chart data
-python scripts/extract_report_data.py --input data/warn_clean.csv --output data_exports/
-
-# Build PDF report
-python scripts/build_report.py --input data/warn_clean.csv --output reports/
-```
-
-### Dependencies
-
-```
-Python 3.10+
-pandas
-numpy
-matplotlib
-pypdf
-```
-
----
-
-**Data Source**: Texas Workforce Commission — https://www.twc.texas.gov/
-**License**: Free use for analytical purposes. Data source attribution required.
