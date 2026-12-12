@@ -8,6 +8,7 @@ authors:
     given-names: Yechan
     alias: Sean Kim
 repository-code: "https://github.com/yechansota/Warn_Act_Data_Analysis"
+license: MIT
 keywords:
   - WARN Act
   - layoffs
