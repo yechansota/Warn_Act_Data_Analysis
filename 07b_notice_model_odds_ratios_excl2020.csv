@@ -1,0 +1,19 @@
+term,odds_ratio,ci95_low,ci95_high,p_value,n,pseudo_r2
+Intercept,1.011,0.431,2.369,0.981,956,0.061
+industry: Construction_Real_Estate (vs Retail_Food),1.972,0.538,7.229,0.306,956,0.061
+industry: Energy (vs Retail_Food),2.312,0.982,5.442,0.055,956,0.061
+industry: Finance (vs Retail_Food),1.241,0.391,3.936,0.714,956,0.061
+industry: Healthcare (vs Retail_Food),0.67,0.307,1.462,0.314,956,0.061
+industry: Logistics_Transportation (vs Retail_Food),0.714,0.331,1.542,0.392,956,0.061
+industry: Manufacturing (vs Retail_Food),1.971,0.793,4.902,0.144,956,0.061
+industry: Public_Nonprofit (vs Retail_Food),0.957,0.332,2.762,0.935,956,0.061
+industry: Staffing_Services (vs Retail_Food),0.511,0.211,1.237,0.137,956,0.061
+industry: Technology_IT (vs Retail_Food),1.495,0.696,3.208,0.302,956,0.061
+industry: Unknown (vs Retail_Food),1.037,0.548,1.963,0.912,956,0.061
+year: 2021 (vs 2019),0.677,0.384,1.193,0.177,956,0.061
+year: 2022 (vs 2019),0.579,0.298,1.124,0.107,956,0.061
+year: 2023 (vs 2019),0.218,0.116,0.407,0.0,956,0.061
+year: 2024 (vs 2019),0.319,0.188,0.54,0.0,956,0.061
+year: 2025 (vs 2019),0.488,0.286,0.835,0.009,956,0.061
+year: 2026 (vs 2019),0.48,0.191,1.204,0.118,956,0.061
+log_size,1.145,1.017,1.289,0.025,956,0.061
