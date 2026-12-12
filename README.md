@@ -24,6 +24,8 @@ The first thing that stood out was the gap between the statutory 60-day notice b
 | Filed with <60 days advance notice | **63.5%** |
 | Total workers displaced | 211,435 |
 
+> **Revision note (December 2026)**: After removing 9 exact duplicate records, 2 year-typo records, and 2 implausible layoff dates, the headline figures become 2,327 filings, 1,519 valid filings, 801 retroactive filings, a 41.2-day average lead time, and 63.6% filed with <60 days of notice. See Section 4.
+
 ---
 
 ## 2. Data & Methodology
@@ -41,9 +43,13 @@ The first thing that stood out was the gap between the statutory 60-day notice b
 
 Retroactive filings (NOTICE_DATE > LAYOFF_DATE) are flagged separately as exception-clause cases rather than excluded, as they represent a meaningful behavioral pattern. Two records with year typos (1930s dates) are excluded entirely. 15 derived variables were generated including `lead_days`, `lead_days_short`, `company_normalized`, `same_company_cluster`, and `industry_final`.
 
+The December 2026 revision (`data_quality_v2.py`) leaves `warn_clean.csv` unchanged and writes `warn_clean_v2.csv`, which additionally removes exact duplicate records, the two year-typo records, and layoff dates more than five years before the notice date. Every removed row is listed in `data_quality_log.csv`.
+
 ### Industry Classification (3-Stage Pipeline)
 
 Stage 1 applies a keyword dictionary with weighted scoring (strong keyword = 6 pts, normal = 2 pts) to worksite name text. Conflicts within a 4-point margin are flagged as ambiguous and resolved to the top scorer. Stage 2 applies a domain brand dictionary (hotel chains, auto dealers, restaurant franchises) to Stage 1 misses. Stage 3 merges categories under 5 cases into "Other" and retains unmatched cases as "Unknown" — not force-classified. Final result: 1,752 classified (74.9%), 588 Unknown (25.1%).
+
+Note (December 2026): the published `warn_clean.csv` does not include the Stage 2 brand-dictionary results. In that file, 816 filings (34.9%) are Unknown; in `warn_clean_v2.csv`, 65.1% of filings carry a classified industry.
 
 ### Company Name Normalization
 
@@ -80,7 +86,7 @@ Manufacturing and Tech/IT maintain the highest 60-day notice rates across all ye
 
 **Data file**: `data_exports/03_quarterly_trend.csv`
 
-A line chart plots quarterly 60-day notice rate from 2019Q1 through 2025Q4, with a 4-quarter centered moving average overlaid for trend smoothing. The 60-day benchmark is marked as a horizontal dashed line at 60%. COVID shock (2020Q1–Q2) and the Federal Reserve rate hike cycle (2022Q1–2023Q4) are marked with shaded bands. The minimum is 2020Q1 at 13.3% and the maximum is 2019Q3 at 69.7%.
+A line chart plots quarterly 60-day notice rate from 2019Q1 through 2025Q4, with a 4-quarter centered moving average overlaid for trend smoothing. The 60-day benchmark is marked as a horizontal dashed line at 60%. COVID shock (2020Q1–Q2) and the Federal Reserve rate hike cycle (2022Q1–2023Q4) are marked with shaded bands. Among quarters with at least 15 valid events, the minimum is 2020Q1 at 13.3%; the lowest quarter overall is 2022Q2 at 12.5% (n=8). The maximum is 2019Q2 at 69.7%.
 
 No quarter since 2019 has sustained a 60-day notice rate above 70%. The moving average shows that post-COVID recovery was partial: the underlying trend stabilized below 40% rather than returning to pre-2020 levels. Volatility increases again from 2025 onward.
 
@@ -102,9 +108,9 @@ A bar chart shows the count of valid WARN events per quarter. Bars exceeding twi
 
 **Data file**: `data_exports/04a_wda_compliance.csv`
 
-A horizontal bar chart ranks all 21 Texas Workforce Development Areas by 60-day notice rate. The top 5 and bottom 5 WDAs are highlighted. Each bar is labeled with the 60-day notice rate and valid event count.
+A horizontal bar chart ranks the 21 Texas Workforce Development Areas with at least 10 valid events by 60-day notice rate (the dataset covers 28 WDAs; one record is labeled "North Central WDA" and 6 records have no WDA). The top 5 and bottom 5 WDAs are highlighted. Each bar is labeled with the 60-day notice rate and valid event count.
 
-No WDA in Texas exceeds a 50% 60-day notice rate. North Central Texas (DFW) leads at 47.4%, while Coastal Bend is lowest at 15.8%. Gulf Coast (Houston) has the largest sample in the dataset at 341 valid events with a 60-day notice rate of 39.9%, confirming that shorter advance-notice timing in that region is structural rather than incidental.
+No WDA with at least 10 valid events exceeds a 50% 60-day notice rate; smaller WDAs can, for example Brazos Valley at 62.5% (n=8). North Central Texas (DFW) leads at 47.4%, while Coastal Bend is lowest at 15.8%. Gulf Coast (Houston) has the largest sample in the dataset at 341 valid events with a 60-day notice rate of 39.9%, confirming that shorter advance-notice timing in that region is structural rather than incidental.
 
 ---
 
@@ -170,7 +176,7 @@ Retail & Food leads in total multi-filing events, driven primarily by franchise-
 
 A bar chart shows the count of retroactive filings (filed after layoff date) by year from 2019 through 2026. The 2020 bar is highlighted. A trend line fitted to 2021–2026 data is overlaid as a dashed line.
 
-640 of 807 total retroactive filings (79.3%) occurred in 2020 alone, reflecting widespread invocation of the "unforeseeable business circumstances" WARN exception during COVID. Outside of COVID, the normal range is 12–34 filings per year. The 2025 count of 56 filings is the second-highest year in the dataset excluding COVID. The post-2021 trend line slopes upward, indicating that exception-clause use has not returned to pre-COVID baseline levels.
+640 of 807 total retroactive filings (79.3%) occurred in 2020 alone (635 of 801 after the December 2026 revision), reflecting widespread invocation of the "unforeseeable business circumstances" WARN exception during COVID. Outside of COVID, the range for 2019 and 2021–2024 is 9–34 filings per year. The 2025 count of 56 filings is the highest of any year except 2020. The post-2021 trend line slopes upward, indicating that exception-clause use has not returned to pre-COVID baseline levels.
 
 ---
 
@@ -214,6 +220,59 @@ Retroactive filings are associated with modestly larger layoff events on average
 
 ---
 
+## 4. Data Quality Revision and Notice-Timing Model (December 2026)
+
+### Data quality revision
+
+`data_quality_v2.py` reads `warn_clean.csv` and writes `warn_clean_v2.csv`, `data_quality_log.csv`, and `01_kpi_summary_v2.csv`.
+
+| Step | Rows removed |
+|---|---:|
+| Exact duplicate records (same worksite, notice date, layoff date, layoff count, city, county, received date) | 9 |
+| Year-typo records (`flag_year_typo = 1`) | 2 |
+| Layoff date more than 5 years before notice date (2010 and 2012 layoff dates on 2020 notices) | 2 |
+
+| Metric | `warn_clean.csv` | `warn_clean_v2.csv` |
+|---|---:|---:|
+| Total WARN filings | 2,340 | 2,327 |
+| Valid filings | 1,524 | 1,519 |
+| Retroactive filings | 807 | 801 |
+| Retroactive filings in 2020 | 640 | 635 |
+| Average notice lead time (valid) | 41.3 days | 41.2 days |
+| Filed with <60 days notice | 63.5% | 63.6% |
+| Filings with a classified industry | 65.1% | 65.1% |
+
+The 14 charts and data exports in Section 3 are unchanged and still reflect `warn_clean.csv`.
+
+### Notice-timing model
+
+`notice_timing_model.py` fits a logistic regression on valid filings in `warn_clean_v2.csv` with a non-missing layoff count (n = 1,517). The outcome is whether a filing gave at least 60 days of notice. Predictors are industry (reference: Retail & Food), log layoff size, and notice-year fixed effects (reference: 2019). Standard errors are clustered by normalized company name. The same model is re-estimated without 2020 as a robustness check.
+
+| Term | Odds ratio (95% CI), all years | Odds ratio, excluding 2020 |
+|---|---:|---:|
+| Log layoff size | 1.22 (1.11–1.34) | 1.15 (p = 0.025) |
+| Manufacturing vs. Retail & Food | 3.45 (1.76–6.76) | 1.97 (n.s.) |
+| Technology/IT vs. Retail & Food | 3.01 (1.59–5.69) | 1.50 (n.s.) |
+| Energy vs. Retail & Food | 2.92 (1.68–5.09) | 2.31 (p = 0.055) |
+| 2023 vs. 2019 | 0.21 | 0.22 |
+| 2024 vs. 2019 | 0.32 | 0.32 |
+| 2025 vs. 2019 | 0.47 | 0.49 |
+
+Full results: `07a_notice_model_odds_ratios.csv` and `07b_notice_model_odds_ratios_excl2020.csv`. Pseudo R² is 0.10 (0.06 excluding 2020).
+
+Larger layoffs are more likely to meet the 60-day benchmark, and the rate stayed below its 2019 level from 2023 through 2025 in both specifications. Industry gaps are large in the full sample but are not statistically significant once 2020 is excluded, so they should be read as driven largely by the COVID year.
+
+### Reproduce
+
+```
+python data_quality_v2.py
+python notice_timing_model.py
+```
+
+Requires pandas, numpy, and statsmodels.
+
+---
+
 ## 5. Limitations
 
 **Statutory exceptions (29 U.S.C. § 2102(b))**: Filings with fewer than 60 days of advance notice are measured strictly as a 60-day notice rate, not a legal determination of non-compliance. Under 29 U.S.C. § 2102(b), reduced notice may be legally permissible under the faltering-company, unforeseeable-business-circumstances, or natural-disaster exceptions, or where employers provide pay in lieu of notice.
@@ -223,6 +282,8 @@ Retroactive filings are associated with modestly larger layoff events on average
 **Industry classifier accuracy**: The keyword-based classifier has not been validated against ground truth. 494 low-confidence classifications (score ≤4), approximately 21% of the dataset, may contain noise.
 
 **Metro vs. non-metro gap is a composition effect**: Within-industry comparison reduces or reverses the metro/non-metro notice-rate gap. Metro regions concentrate more short-notice industries (Retail/Food, Logistics). The difference reflects structural industry mix, not regional behavioral differences.
+
+**Possible voluntary filings**: 40.2% of valid filings in `warn_clean_v2.csv` list fewer than 50 affected workers, so some notices may be voluntary filings outside WARN coverage thresholds.
 
 **WARN Act selection bias**: Only sites with 100+ employees laying off 50+ are covered. Small-establishment closures are absent from the data entirely.
 
