@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "Texas WARN Act ER Risk Intelligence Report"
+abstract: "Labor market notice-timing benchmarking and workforce compliance analytics using 2,340 public Texas Workforce Commission WARN Act notices (January 2019 - April 2026)."
+authors:
+  - family-names: Kim
+    given-names: Yechan
+    alias: Sean Kim
+repository-code: "https://github.com/yechansota/Warn_Act_Data_Analysis"
+keywords:
+  - WARN Act
+  - layoffs
+  - employee relations
+  - compliance
+  - Texas
